@@ -8,7 +8,7 @@
 [Português](README.md) · **English**
 <!-- /lang-bar -->
 
-**[Full collection](docs/AWESOME.md)** · [By topic](docs/TEMAS.md) · [Methods](docs/METODOS.md) · [Reading path](docs/TRILHA-DE-LEITURA.md) · [Cite (ABNT/BibTeX)](docs/REFERENCIAS-ABNT.md) · [Methodology](docs/METODOLOGIA.md) · [Cases](cases/README.md) · [Contributing](CONTRIBUTING.md)
+**[Explorer](https://ridd1kulusc0d3r.github.io/Threat-Modeling/)** · [Full collection](docs/AWESOME.md) · [By topic](docs/TEMAS.md) · [Methods](docs/METODOS.md) · [Reading path](docs/TRILHA-DE-LEITURA.md) · [Cite (ABNT/BibTeX)](docs/REFERENCIAS-ABNT.md) · [Methodology](docs/METODOLOGIA.md) · [Cases](cases/README.md) · [Contributing](CONTRIBUTING.md)
 
 > The guides and record text are written in Portuguese; titles, authors and sources are original. Source grades, topics and filters work the same in both languages, and `python scripts/query.py` is language-neutral.
 >
@@ -92,6 +92,7 @@ A grade measures the **kind of source**, not the quality of its ideas: a communi
 ## Quick start
 
 ```bash
+make serve                                       # Explorer at http://localhost:8000 (or open site/index.html)
 make check                                       # validate data, run tests, verify generated files
 python scripts/query.py search "apt provenance"  # whole-word search
 python scripts/query.py list --topic psychology --max-grade B

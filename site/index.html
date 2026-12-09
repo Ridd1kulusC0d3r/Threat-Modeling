@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat Modeling · Explorer</title>
+<meta name="description" content="Biblioteca awesome de modelagem de ameaças: busque livros, papers, métodos e ferramentas com grau de fonte, acesso, nível e limite.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="eyebrow">THREAT MODELING / MÉTODOS E EVIDÊNCIA</span>
+      <h1>Threat Modeling</h1>
+      <p class="tag">Métodos, fontes e evidência para fazer perguntas melhores.</p>
+    </div>
+    <dl class="stats" id="stats" aria-label="Resumo do acervo"></dl>
+  </div>
+  <nav class="tabs" aria-label="Seções">
+    <a href="#tab=acervo" data-tab="acervo">Acervo</a>
+    <a href="#tab=metodos" data-tab="metodos">Métodos</a>
+    <a href="#tab=graus" data-tab="graus">Graus e uso</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <noscript><p class="notice">Este explorador precisa de JavaScript. A lista completa continua em <a href="https://github.com/Ridd1kulusC0d3r/Threat-Modeling/blob/main/docs/AWESOME.md">docs/AWESOME.md</a>.</p></noscript>
+
+  <section id="tab-acervo" class="tab" hidden>
+    <div class="layout">
+      <aside class="filters" id="filters" aria-label="Filtros">
+        <div class="filters-head">
+          <h2>Filtros</h2>
+          <button type="button" class="link" id="clear">Limpar</button>
+        </div>
+        <div id="facets"></div>
+        <fieldset class="toggles">
+          <legend>Recortes</legend>
+          <label><input type="checkbox" id="t-featured"> Só destaques</label>
+          <label><input type="checkbox" id="t-essential"> Só núcleo essencial</label>
+          <label><input type="checkbox" id="t-checked"> Só link verificado</label>
+        </fieldset>
+      </aside>
+
+      <div class="results">
+        <div class="bar">
+          <label class="search">
+            <span class="sr">Buscar no acervo</span>
+            <input type="search" id="q" placeholder="Buscar título, autoria, resumo, DOI…   ( / )" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="sort">
+            <span>Ordenar</span>
+            <select id="sort">
+              <option value="relevance">Relevância</option>
+              <option value="grade">Grau da fonte</option>
+              <option value="year">Mais recentes</option>
+              <option value="title">Título (A–Z)</option>
+            </select>
+          </label>
+          <button type="button" class="btn" id="toggle-filters" aria-expanded="false" aria-controls="filters">Filtros</button>
+        </div>
+        <div class="bar2">
+          <p id="count" role="status" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn ghost" id="copy">Copiar link</button>
+            <button type="button" class="btn ghost" id="csv">Baixar CSV</button>
+          </div>
+        </div>
+        <div id="active" class="active" aria-label="Filtros ativos"></div>
+        <div id="list"></div>
+        <div class="more"><button type="button" class="btn" id="more" hidden>Mostrar mais</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-metodos" class="tab" hidden>
+    <div class="bar methods-bar">
+      <label class="search">
+        <span class="sr">Buscar métodos</span>
+        <input type="search" id="mq" placeholder="Buscar método, pergunta ou uso…" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="sort"><span>Abordagem</span><select id="mapproach"></select></label>
+      <label class="sort"><span>Estado</span><select id="mstatus"></select></label>
+    </div>
+    <p id="mcount" class="count" role="status" aria-live="polite"></p>
+    <div id="mlist" class="methods"></div>
+  </section>
+
+  <section id="tab-graus" class="tab prose" hidden>
+    <h2>Como ler o acervo</h2>
+    <p>Cada recurso traz o <strong>grau da fonte</strong>, o acesso, o nível e o <strong>limite</strong> conhecido. O que foi lido fica separado do que foi apenas listado. O grau mede o <em>tipo de fonte</em>, não a qualidade das ideias: um guia de comunidade (B) pode ser mais útil que um paper (A).</p>
+    <div id="grades"></div>
+    <h2>Acesso, nível e verificação</h2>
+    <ul>
+      <li><strong>Acesso:</strong> gratuito, acesso aberto, preprint, parcial (livro com material do autor) ou pago. Acesso aberto não é licença de reutilização.</li>
+      <li><strong>Nível:</strong> introdutório, intermediário ou avançado.</li>
+      <li><strong>Link verificado (✓ data):</strong> a URL respondeu naquela data. Sem data significa <em>não verificado</em>, nunca quebrado: muitos sites bloqueiam verificação automática.</li>
+      <li><strong>Núcleo essencial:</strong> obras marcadas como leitura de base na trilha de estudo.</li>
+    </ul>
+    <h2>Atalhos</h2>
+    <ul>
+      <li><kbd>/</kbd> foca a busca. Os filtros ficam na URL: copie o link para compartilhar uma consulta.</li>
+      <li>Clique em um tema, em um método ou no id de um recurso para filtrar.</li>
+    </ul>
+    <h2>Dados e código</h2>
+    <p>Tudo vem de <a id="repo-data" href="#">data/resources.json</a> e <a id="repo-methods" href="#">data/methods.json</a>. Para sugerir um recurso ou corrigir um grau, abra uma <a id="repo-issue" href="#">issue</a>. O guia de contribuição está no <a id="repo-link" href="#">repositório</a>.</p>
+    <p class="muted" id="updated"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Listar um recurso não é avaliá-lo nem endossá-lo. Links levam às fontes originais; este site não hospeda obras de terceiros.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
