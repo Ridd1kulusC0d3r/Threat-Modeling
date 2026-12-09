@@ -1,4 +1,4 @@
-.PHONY: validate test build check links stats
+.PHONY: validate test build check links stats site serve e2e
 
 validate:
 	python3 scripts/validate.py
@@ -8,10 +8,24 @@ test:
 
 build:
 	python3 scripts/build_readme.py
+	python3 scripts/build_site.py
+
+# the Explorer lives in site/; data.js is generated from data/*.json
+site:
+	python3 scripts/build_site.py
+
+serve: site
+	@echo "Explorer em http://localhost:8000"
+	python3 -m http.server 8000 --directory site
+
+# real-browser check of the Explorer (needs Playwright; not part of `make check`)
+e2e: site
+	node tests/e2e/explorer.js
 
 # everything CI runs, in one command
 check: validate test
 	python3 scripts/build_readme.py --check
+	python3 scripts/build_site.py --check
 
 links:
 	python3 scripts/check_links.py

@@ -14,7 +14,7 @@
 **Português** · [English](README.en.md)
 <!-- /lang-bar -->
 
-**[Acervo completo](docs/AWESOME.md)** · [Por tema](docs/TEMAS.md) · [Métodos](docs/METODOS.md) · [Trilha de leitura](docs/TRILHA-DE-LEITURA.md) · [Citar (ABNT/BibTeX)](docs/REFERENCIAS-ABNT.md) · [Metodologia](docs/METODOLOGIA.md) · [Cases](cases/README.md) · [Contribuir](CONTRIBUTING.md)
+**[Explorer](https://ridd1kulusc0d3r.github.io/Threat-Modeling/)** · [Acervo completo](docs/AWESOME.md) · [Por tema](docs/TEMAS.md) · [Métodos](docs/METODOS.md) · [Trilha de leitura](docs/TRILHA-DE-LEITURA.md) · [Citar (ABNT/BibTeX)](docs/REFERENCIAS-ABNT.md) · [Metodologia](docs/METODOLOGIA.md) · [Cases](cases/README.md) · [Contribuir](CONTRIBUTING.md)
 
 > **Estado do acervo:** curadoria e documentação. Os seis cases são propostas de laboratório, ainda não executadas. O catálogo não declara cobertura operacional, e listar uma ferramenta não é avaliá-la.
 
@@ -116,6 +116,7 @@ Grau mede o **tipo de fonte**, não a qualidade das ideias: um guia de comunidad
 ## Guia rápido
 
 ```bash
+make serve                                       # Explorer em http://localhost:8000 (ou abra site/index.html)
 make check                                       # valida os dados, roda os testes e confere os arquivos gerados
 python scripts/query.py search "apt provenance"  # busca por palavras inteiras
 python scripts/query.py list --topic psychology --max-grade B
